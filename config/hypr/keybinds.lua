@@ -109,39 +109,6 @@ hl.define_submap("resize", function()
 	bind({ "escape" }, hl.dsp.submap("reset"))
 end)
 
--- bind on trigger - tell ashell background to update
-bind(
-	{ "Caps_Lock" },
-	hl.dsp.exec_cmd([[
-kill -USR1 $(pgrep -f 'CAPSLOCK_GETTER_SCRIPT=1')
-]]),
-	{
-		non_consuming = true,
-		dont_inhibit = true,
-		locked = true,
-		ignore_mods = true,
-		description = "Send capslock event to ashell script",
-	}
-)
--- bind on release - tell ashell background to update
-bind(
-	{ "Caps_Lock" },
-	hl.dsp.exec_cmd([[
-sleep 0.02; 
-kill -USR1 $(pgrep -f 'CAPSLOCK_GETTER_SCRIPT=1')
-sleep 0.02;
-kill -USR1 $(pgrep -f 'CAPSLOCK_GETTER_SCRIPT=1')
-]]),
-	{
-		release = true,
-		non_consuming = true,
-		dont_inhibit = true,
-		locked = true,
-		ignore_mods = true,
-		description = "Send capslock event to ashell script",
-	}
-)
-
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), {
 	locked = true,
 	repeating = true,
