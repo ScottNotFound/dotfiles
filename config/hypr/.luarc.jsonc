@@ -3,7 +3,9 @@
         "version": "LuaJIT"
     },
     "diagnostics": {
-        "globals": ["hl"]
+        "globals": [
+            "hl"
+        ]
     },
     "workspace": {
         "library": [
