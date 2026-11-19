@@ -84,15 +84,6 @@ end
 
 bind({ mod, "R" }, scene.apply_current, { description = "Reapply current scene" })
 
-local function finish(action)
-	if type(action) == "function" then
-		action()
-	else
-		hl.dispatch(action)
-	end
-	hl.dispatch(hl.dsp.submap("reset"))
-end
-
 bind({ mod, "ALT", "R" }, hl.dsp.submap("resize"))
 hl.define_submap("resize", function()
 	bind(
@@ -150,35 +141,6 @@ kill -USR1 $(pgrep -f 'CAPSLOCK_GETTER_SCRIPT=1')
 		description = "Send capslock event to ashell script",
 	}
 )
-
--- cycle layout
---hl.bind("SUPER + tab", function ()
---    local layouts   = { "scrolling", "dwindle", "master" }
---    local workspace = hl.get_active_workspace()
---    if hl.get_active_special_workspace() then
---        workspace = hl.get_active_special_workspace()
---    end
---
---    local next_layout = "dwindle"
---
---    if not workspace then
---        return
---    end
---
---    for i = 1, #layouts do
---        if layouts[i] == workspace.tiled_layout then
---            local next_layout_idx = (i % #layouts) + 1
---            next_layout = layouts[next_layout_idx]
---            break
---        end
---    end
---
---    if workspace.special then
---        hl.workspace_rule({ workspace = tostring(workspace.name), layout = next_layout })
---    else
---        hl.workspace_rule({ workspace = "name:" .. tostring(workspace.name), layout = next_layout })
---    end
---end)
 
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), {
 	locked = true,
