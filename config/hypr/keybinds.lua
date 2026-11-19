@@ -21,7 +21,7 @@ bind({ mod, "L" }, hl.dsp.exec_cmd(programs.locker), { description = "Lock scree
 bind({ mod, "F" }, hl.dsp.window.float({ action = "toggle" }), { description = "Toggle floating" })
 bind({ mod, "P" }, hl.dsp.window.pseudo(), { description = "Pseudo-tile the window" })
 bind({ mod, "J" }, hl.dsp.layout("togglesplit"), { description = "Toggle the split" })
-bind({ mod, "SHIFT", "F" }, hl.dsp.window.fullscreen({ action = "toggle" }, { description = "Toggle fullscreen" }))
+bind({ mod, "SHIFT", "F" }, hl.dsp.window.fullscreen({ action = "toggle" }), { description = "Toggle fullscreen" })
 
 -- Move focus with mod + arrow keys
 bind({ mod, "left" }, hl.dsp.focus({ direction = "left" }), { description = "Focus window left" })
