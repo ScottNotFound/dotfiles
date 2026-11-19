@@ -26,6 +26,13 @@ hl.window_rule({
     no_focus = true,
 })
 
+-- ghost rule
+hl.window_rule({
+    name = "ghost",
+    match = { tag = "ghost" },
+    opacity = 0.7,
+})
+
 -- expect 3 monitors, left, center, right
 -- 10 on each
 

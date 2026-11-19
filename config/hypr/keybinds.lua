@@ -164,3 +164,8 @@ hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), {
 	locked = true,
 	description = "Previous track",
 })
+
+-- opacity change for 'ghost' mode
+bind({mod, "SHIFT", "G"}, hl.dsp.window.tag({tag='ghost'}), {description = "Toggle ghost mode for window"})
+
+bind({mod, "SHIFT", "S"}, hl.dsp.exec_cmd("dms screenshot"), {description = "Screenshot"})
