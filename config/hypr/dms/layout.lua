@@ -6,7 +6,7 @@ hl.config({
 		resize_on_border = false,
 	},
 	decoration = {
-		rounding = 16,
+		rounding = 8,
 		blur = {
 			passes = 2,
 		},
