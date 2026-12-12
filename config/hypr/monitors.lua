@@ -10,6 +10,26 @@
 -- scale    = "auto",
 -- })
 
+local host_file = io.open('/etc/hostname', 'r')
+local hostname = host_file and host_file:read()
+if host_file then
+  host_file:close()
+end
+
+if hostname == 'hippocamp' then
+  local laptop_monitor = hl.monitor {
+    output = 'eDP-1',
+    mode = 'preferred',
+    position = '0x0',
+    scale = 'auto',
+  }
+
+  return {
+    center = laptop_monitor,
+    workspace_outputs = { 'eDP-1' },
+  }
+end
+
 local left_monitor = hl.monitor {
   output = 'HDMI-A-1',
   mode = '1920x1080@60',
@@ -41,7 +61,6 @@ return {
   center = center_monitor,
   right = right_monitor,
 
-  left_name = 'HDMI-A-1',
-  center_name = 'DP-1',
-  right_name = 'DP-2',
+  -- Workspace groups: 1-10 center, 11-20 left, 21-30 right
+  workspace_outputs = { 'DP-1', 'HDMI-A-1', 'DP-2' },
 }

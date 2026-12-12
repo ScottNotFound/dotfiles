@@ -67,17 +67,18 @@ bind({ mod, 'SHIFT', 'page_up' }, scene.send_window_up, { description = 'Move wi
 bind({ mod, 'SHIFT', 'page_down' }, scene.send_window_down, { description = 'Move window to prev workspace' })
 
 for i = 1, 10 do
-  local n = i % 10
+  local n = i
+  local key = i % 10
 
-  bind({ mod, n }, function()
+  bind({ mod, key }, function()
     scene.apply_scene(n)
   end, { description = 'Switch to scene ' .. n })
 
-  bind({ mod, 'CTRL', n }, function()
+  bind({ mod, 'CTRL', key }, function()
     scene.apply_screen(n)
   end, { description = 'Switch to workspace on scene ' .. n })
 
-  bind({ mod, 'SHIFT', n }, function()
+  bind({ mod, 'SHIFT', key }, function()
     scene.send_window(n)
   end, { description = 'Move window to scene ' .. n })
 end

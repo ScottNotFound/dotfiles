@@ -32,26 +32,15 @@ hl.window_rule {
   opacity = 0.7,
 }
 
--- expect 3 monitors, left, center, right
--- 10 on each
-
 local function init(monitors)
-  for i = 1, 10 do
-    hl.workspace_rule {
-      workspace = tostring(i + 10),
-      monitor = monitors.left_name,
-      persistent = true,
-    }
-    hl.workspace_rule {
-      workspace = tostring(i),
-      monitor = monitors.center_name,
-      persistent = true,
-    }
-    hl.workspace_rule {
-      workspace = tostring(i + 20),
-      monitor = monitors.right_name,
-      persistent = true,
-    }
+  for group, output in ipairs(monitors.workspace_outputs) do
+    for i = 1, 10 do
+      hl.workspace_rule {
+        workspace = tostring(i + 10 * (group - 1)),
+        monitor = output,
+        persistent = true,
+      }
+    end
   end
 end
 

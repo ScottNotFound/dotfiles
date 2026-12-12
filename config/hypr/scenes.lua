@@ -202,13 +202,13 @@ local scene_index = 1
 
 local function setup(config)
   local monitors = config.monitors
-  local mon_names = { monitors.left_name, monitors.center_name, monitors.right_name }
+  local group_count = #monitors.workspace_outputs
 
   local function apply_scene(n)
     --scene = {left=n, center=n, right=n}
     local am = hl.get_active_monitor()
     scene_index = n
-    for j = 0, 2 do
+    for j = 0, group_count - 1 do
       local ws = n + 10 * j
       hl.dispatch(hl.dsp.focus { workspace = tostring(ws) })
     end
@@ -230,15 +230,7 @@ local function setup(config)
   end
 
   local function reset_scenespace()
-    for i = 1, 10 do
-      for j = 0, 2 do
-        hl.workspace_rule {
-          workspace = tostring(i + 10 * j),
-          monitor = mon_names[j + 1],
-          persistent = true,
-        }
-      end
-    end
+    require('workspaces').init(monitors)
   end
 
   local function apply_current()
@@ -250,51 +242,51 @@ local function setup(config)
     apply_current()
   end
 
+  local function screen_workspace(aws, n)
+    if group_count == 1 then
+      return n
+    end
+    return n + 10 * math.floor((aws.id - 1) / 10)
+  end
+
   local function apply_screen(n)
-    local aws = hl.get_active_workspace()
-    local m = math.floor((aws.id - 1) / 10)
-    local ws = n + 10 * m
+    local ws = screen_workspace(hl.get_active_workspace(), n)
     hl.dispatch(hl.dsp.focus { workspace = tostring(ws) })
   end
 
   local function cycle_screen_up()
     local aws = hl.get_active_workspace()
-    local m = math.floor((aws.id - 1) / 10)
     local n = (aws.id % 10) + 1
-    local ws = n + 10 * m
+    local ws = screen_workspace(aws, n)
     hl.dispatch(hl.dsp.focus { workspace = tostring(ws) })
   end
 
   local function cycle_screen_down()
     local aws = hl.get_active_workspace()
-    local m = math.floor((aws.id - 1) / 10)
     local n = ((aws.id - 2) % 10) + 1
-    local ws = n + 10 * m
+    local ws = screen_workspace(aws, n)
     hl.dispatch(hl.dsp.focus { workspace = tostring(ws) })
   end
 
   local function send_window(n)
     local aws = hl.get_active_workspace()
-    local m = math.floor((aws.id - 1) / 10)
-    local ws = n + 10 * m
+    local ws = screen_workspace(aws, n)
     hl.dispatch(hl.dsp.window.move { workspace = tostring(ws), follow = false })
     hl.dispatch(hl.dsp.focus { workspace = aws })
   end
 
   local function send_window_up()
     local aws = hl.get_active_workspace()
-    local m = math.floor((aws.id - 1) / 10)
     local n = (aws.id % 10) + 1
-    local ws = n + 10 * m
+    local ws = screen_workspace(aws, n)
     hl.dispatch(hl.dsp.window.move { workspace = tostring(ws), follow = false })
     hl.dispatch(hl.dsp.focus { workspace = aws })
   end
 
   local function send_window_down()
     local aws = hl.get_active_workspace()
-    local m = math.floor((aws.id - 1) / 10)
     local n = ((aws.id - 2) % 10) + 1
-    local ws = n + 10 * m
+    local ws = screen_workspace(aws, n)
     hl.dispatch(hl.dsp.window.move { workspace = tostring(ws), follow = false })
     hl.dispatch(hl.dsp.focus { workspace = aws })
   end
