@@ -59,12 +59,12 @@ bind({ mod, 'CTRL', 'SHIFT', 'tab' }, scene.cycle_screen_down, { description = '
 bind({ 'ALT', 'tab' }, scene.cycle_screen_up, { description = 'Next workspace' })
 bind({ 'ALT', 'SHIFT', 'tab' }, scene.cycle_screen_down, { description = 'Prev workspace' })
 
-bind({ mod, 'page_up' }, scene.cycle_scene_up, { description = 'Next scene' })
-bind({ mod, 'page_down' }, scene.cycle_scene_down, { description = 'Prev scene' })
-bind({ mod, 'CTRL', 'page_up' }, scene.cycle_screen_up, { description = 'Next workspace' })
-bind({ mod, 'CTRL', 'page_down' }, scene.cycle_screen_down, { description = 'Prev workspace' })
-bind({ mod, 'SHIFT', 'page_up' }, scene.send_window_up, { description = 'Move window to next workspace' })
-bind({ mod, 'SHIFT', 'page_down' }, scene.send_window_down, { description = 'Move window to prev workspace' })
+bind({ mod, 'page_up' }, scene.cycle_scene_down, { description = 'Prev scene' })
+bind({ mod, 'page_down' }, scene.cycle_scene_up, { description = 'Next scene' })
+bind({ mod, 'CTRL', 'page_up' }, scene.cycle_screen_down, { description = 'Prev workspace' })
+bind({ mod, 'CTRL', 'page_down' }, scene.cycle_screen_up, { description = 'Next workspace' })
+bind({ mod, 'SHIFT', 'page_up' }, scene.send_window_down, { description = 'Move window to prev workspace' })
+bind({ mod, 'SHIFT', 'page_down' }, scene.send_window_up, { description = 'Move window to next workspace' })
 
 for i = 1, 10 do
   local n = i
