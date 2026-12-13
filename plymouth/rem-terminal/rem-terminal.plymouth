@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Rem Terminal
+Description=Minimal animated terminal unlock prompt
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/rem-terminal
+ScriptFile=/usr/share/plymouth/themes/rem-terminal/rem-terminal.script
