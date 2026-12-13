@@ -110,6 +110,23 @@ hl.define_submap('resize', function()
   bind({ 'escape' }, hl.dsp.submap 'reset')
 end)
 
+bind({ mod, 'B' }, hl.dsp.dpms { action = 'toggle', monitor = 'eDP-1' }, {
+  locked = true,
+  description = 'Toggle laptop display power',
+})
+
+hl.bind('XF86MonBrightnessUp', hl.dsp.exec_cmd 'dms ipc call brightness increment 5', {
+  locked = true,
+  repeating = true,
+  description = 'Increase screen brightness',
+})
+
+hl.bind('XF86MonBrightnessDown', hl.dsp.exec_cmd 'dms ipc call brightness decrement 5', {
+  locked = true,
+  repeating = true,
+  description = 'Decrease screen brightness',
+})
+
 hl.bind('XF86AudioRaiseVolume', hl.dsp.exec_cmd 'wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+', {
   locked = true,
   repeating = true,
