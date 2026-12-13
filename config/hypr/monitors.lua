@@ -10,13 +10,9 @@
 -- scale    = "auto",
 -- })
 
-local host_file = io.open('/etc/hostname', 'r')
-local hostname = host_file and host_file:read()
-if host_file then
-  host_file:close()
-end
+local machine = require 'machine'
 
-if hostname == 'hippocamp' then
+if machine.laptop then
   local laptop_monitor = hl.monitor {
     output = 'eDP-1',
     mode = 'preferred',

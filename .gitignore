@@ -7,3 +7,8 @@ nvim-pack-lock.json
 # lazy lock
 lazy-lock.json
 
+# DMS release markers and generated Hyprland overrides
+/config/dms/*/.changelog-*
+/config/hypr/dms/*.lua
+!/config/hypr/dms/windowrules.lua
+

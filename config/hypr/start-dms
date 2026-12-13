@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+fail() {
+  echo "start-dms: $*" >&2
+  exit 1
+}
+
+case "${1:-}" in
+  hippocamp|workstation) ;;
+  *) fail 'expected hippocamp or workstation' ;;
+esac
+
+# Resolve the checkout through the Hyprland directory symlink.
+config=$(dirname "$(dirname "$(realpath "$0")")")
+profile="$config/dms/$1"
+link="${XDG_CONFIG_HOME:-$HOME/.config}/dms"
+[[ -s "$profile/settings.json" ]] || fail "missing settings in $profile"
+
+# The packaged service requires an active graphical-session.target.
+for ((attempt = 0; attempt < 60; attempt++)); do
+  if systemctl --user is-active --quiet graphical-session.target; then
+    break
+  fi
+  sleep 0.5
+done
+((attempt < 60)) || fail 'timed out waiting for the graphical session'
+
+if [[ -L "$link" ]]; then
+  current=$(realpath -m "$link")
+  case "$current" in
+    "$profile") exec systemctl --user start dms.service ;;
+    "$config/DankMaterialShell"|"$config/dms/hippocamp"|"$config/dms/workstation") ;;
+    *) fail "unmanaged link: $link -> $current" ;;
+  esac
+elif [[ -e "$link" ]]; then
+  fail "back up and move $link before selecting a profile"
+fi
+
+if systemctl --user is-active --quiet dms.service; then
+  fail 'stop dms.service before switching profiles'
+fi
+
+ln -sfnT "$profile" "$link"
+exec systemctl --user start dms.service
