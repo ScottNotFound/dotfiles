@@ -160,11 +160,9 @@
           "enabled": true
         },
         {
-          "id": "clock",
+          "id": "weekdayClock",
           "enabled": true,
-          "overflowMode": "section",
-          "clockCompactMode": false,
-          "clockDateOrder": "timeFirst"
+          "overflowMode": "section"
         },
         {
           "id": "weather",

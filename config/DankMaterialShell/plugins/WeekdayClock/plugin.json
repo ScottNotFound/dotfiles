@@ -1,0 +1,11 @@
+{
+  "id": "weekdayClock",
+  "name": "Weekday Clock",
+  "description": "Stack the day of the month and a two-letter weekday below the time.",
+  "version": "1.0.0",
+  "author": "sdt",
+  "type": "widget",
+  "capabilities": ["dankbar-widget"],
+  "component": "./WeekdayClock.qml",
+  "icon": "schedule"
+}
